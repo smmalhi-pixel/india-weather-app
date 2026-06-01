@@ -26,8 +26,9 @@ function App() {
     if (!city) return;
     try {
       setError('');
-      const weatherRes = await axios.get(`http://localhost:3001/api/weather?city=${city}`);
-      const forecastRes = await axios.get(`http://localhost:3001/api/forecast?city=${city}`);
+      const weatherRes = await axios.get(`https://india-weather-backend.onrender.com/api/weather?city=${city}`);
+     const forecastRes = await axios.get(`https://india-weather-backend.onrender.com/api/forecast?city=${city}`);
+
       setWeather(weatherRes.data);
       setForecast(forecastRes.data);
     } catch (err) {
